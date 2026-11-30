@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 390px; }
+  .dom { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .dom:last-child { border: none; }
+  .dom .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dom.bl .n { color: var(--bad); text-decoration: line-through; }
+  .dom button { padding: 3px 8px; font-size: 12px; }
+  #lista { max-height: 300px; overflow: auto; }
+  .stat { font-size: 20px; font-weight: 700; }
+</style></head>
+<body>
+  <header><h1>🛑 Bloqueador</h1><span class="muted small" id="sitio"></span>
+    <label class="switch" style="margin-left:auto" title="Prender / pausar"><input type="checkbox" id="activo"><span></span></label></header>
+  <nav class="tabs" id="tabs"><button data-v="pagina" class="on">Esta página</button><button data-v="mis">Mi lista</button></nav>
+  <main>
+    <div id="vPagina">
+      <div class="card row"><div><div class="stat" id="nBloq">0</div><div class="muted small">bloqueados en esta página</div></div><div style="text-align:right"><div class="stat" id="nTotal">0</div><div class="muted small">bloqueados en total</div></div></div>
+      <div class="row" style="margin-bottom:8px"><span class="muted small">Sitios a los que se conectó esta página:</span><button id="todosRastreadores">Bloquear rastreadores</button></div>
+      <div class="card" id="lista"></div>
+      <div class="muted small">Si una página deja de andar bien, desbloqueá el último que agregaste y recargá.</div>
+    </div>
+    <div id="vMis" hidden>
+      <div class="row" style="margin-bottom:8px"><input type="text" id="nuevo" placeholder="ej: facebook.com"><button id="agregar" class="primary">Bloquear</button></div>
+      <div class="muted small" style="margin-bottom:8px">Sirve también para sitios que te hacen perder tiempo 😉</div>
+      <div class="card" id="mis"></div>
+      <div class="row"><button id="exportar">Exportar lista</button><button id="importar">Importar lista</button><input type="file" id="file" accept=".txt" hidden></div>
+    </div>
+  </main>
+  <script src="comun.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
